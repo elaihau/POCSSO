@@ -1,0 +1,20 @@
+﻿@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Sub Secure";
+    var claimsPrincipal = User as ClaimsPrincipal;
+}
+<h2>You are authenticated in SubsystemB. Below are the available user claims:</h2>
+@if (claimsPrincipal != null)
+{
+    <ul>
+        @foreach (var claim in claimsPrincipal.Claims)
+        {
+            <li><strong>@claim.Type:</strong> @claim.Value</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No claims available.</p>
+}

@@ -1,0 +1,22 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Secure Page";
+}
+<h2>You are authenticated if you can see this page.</h2>
+<ul>
+    @foreach (var claim in User.Claims)
+    {
+        <li><strong>@claim.Type:</strong> @claim.Value</li>
+    }
+</ul>
+<h3>Subsystems you can access:</h3>
+<ul>
+    <li><a href="https://localhost:44380/SubSecure">Subsystem A (built with .NET 8)</a></li>
+    <li><a href="https://localhost:44348/SubSecure">Subsystem B (built with .NET 4.8)</a></li>
+    <li><a href="https://localhost:44347/SubSecure">Subsystem C (built with .NET 4.7)</a></li>
+    <li><a href="https://localhost:44345/SubSecure">Subsystem D (built with .NET 4.5)</a></li>
+
+</ul>
+<div>... more subsystems to come</div>
